@@ -1,0 +1,36 @@
+{
+  "mayhap": "0",
+  "meta": {
+    "id": "block-space-example",
+    "title": "block-space: every block",
+    "lang": "en",
+    "aiGenerated": true,
+    "creator": { "name": "Mayhap", "handle": "@mayhap" },
+    "remixOf": null,
+    "poster": { "entry": "orbit", "at": 3000 }
+  },
+  "canvas": { "width": 1080, "height": 1920 },
+  "variables": {
+    "ring": { "type": "enum", "values": ["plain", "ringed"], "default": "plain", "label": "Planet" }
+  },
+  "choices": [
+    { "id": "pick-ring", "var": "ring", "entry": "planet", "from": 1000, "until": 8000, "prompt": "Give it rings?",
+      "options": [ { "value": "plain", "label": "No rings" }, { "value": "ringed", "label": "Rings" } ] }
+  ],
+  "timeline": [
+    { "id": "sun", "scene": "sun", "duration": 6000 },
+    { "id": "planet", "scene": "planet", "duration": 9000, "transition": { "type": "fade", "duration": 450 } },
+    { "id": "earth", "scene": "earth", "duration": 7000, "transition": { "type": "fade", "duration": 450 } },
+    { "id": "orbit", "scene": "orbit", "duration": 8000, "transition": { "type": "fade", "duration": 450 } }
+  ],
+  "captions": [
+    { "entry": "sun", "from": 300, "until": 5800, "text": "sun(): a star with a soft halo." },
+    { "entry": "planet", "from": 300, "until": 4500, "text": "planet(): a world, rings or not." },
+    { "entry": "planet", "from": 4600, "until": 8800, "text": "No tap means no rings." },
+    { "entry": "earth", "from": 300, "until": 6800, "text": "earth(): day faces the Sun." },
+    { "entry": "orbit", "from": 300, "until": 7800, "text": "orbit(): a path, and where on it." }
+  ],
+  "audio": [
+    { "at": 0, "sound": "bed", "loop": true, "gain": 0.4, "fadeIn": 1500, "fadeOut": 2000, "duck": true }
+  ]
+}

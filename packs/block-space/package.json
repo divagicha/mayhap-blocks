@@ -1,0 +1,9 @@
+{
+  "name": "@mayhap/block-space",
+  "version": "0.1.0",
+  "description": "Mayhap blocks for space explainers: a sun, Earth with day and night, planets and orbits",
+  "license": "MIT",
+  "keywords": ["mayhap-block"],
+  "files": ["index.js", "MAYHAP.md", "example/"],
+  "mayhap": { "entry": "index.js", "format": "0", "docs": "MAYHAP.md", "example": "example/" }
+}
