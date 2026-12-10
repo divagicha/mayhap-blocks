@@ -3,11 +3,11 @@
 ## Start
 
 ```
-npx @mayhap/studio new-pack <name>     # packs/<name>/: package.json, index.js, MAYHAP.md, example/
-npx @mayhap/studio check-pack packs/<name>
+npx @mayhap/studio new-pack <name>     # packs/block-<name>/: package.json, index.js, MAYHAP.md, example/
+npx @mayhap/studio check-pack packs/block-<name>
 ```
 
-Fork this repo, put your pack `@mayhap/block-<name>` in `packs/block-<name>/`, and open a pull request. One pack and one version per pull request. **Every version is a pull request**, not just the first.
+Fork this repo, keep the folder `new-pack` made (`packs/block-<name>/`, holding `@mayhap/block-<name>`), and open a pull request. One pack and one version per pull request. **Every version is a pull request**, not just the first.
 
 ## The rules
 
