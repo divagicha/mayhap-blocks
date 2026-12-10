@@ -1,0 +1,17 @@
+# Every pull request: each changed pack against the rules, its example through the full checker, and its verified.json entry.
+# Runs on pull requests from forks with a read-only token and no secrets.
+name: check
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node scripts/packs.mjs check origin/main

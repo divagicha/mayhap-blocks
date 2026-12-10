@@ -24,7 +24,7 @@ The studio copies the pack's code into your steerable when it packs it, so a pub
 
 ## Make one
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). In short: `npx @mayhap/studio new-pack <name>`, write the blocks, pass `npx @mayhap/studio check-pack packs/<name>`, and open a pull request here.
+See [CONTRIBUTING.md](CONTRIBUTING.md). In short: `npx @mayhap/studio new-pack <name>`, write the blocks, pass `npx @mayhap/studio check-pack packs/block-<name>`, and open a pull request here.
 
 ## How a version gets published
 
@@ -36,7 +36,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). In short: `npx @mayhap/studio new-pack <
 A pack's first version is published by an admin by hand, because npm doesn't let a workflow publish a package that doesn't exist yet. The admin then trusts the workflow for that package, for staging only:
 
 ```
-cd packs/<name> && npm publish --access public
+cd packs/block-<name> && npm publish --access public
 npm trust github @mayhap/block-<name> --repo divagicha/mayhap-blocks --file publish.yml --env npm --allow-stage-publish
 ```
 
@@ -45,3 +45,8 @@ npm trust github @mayhap/block-<name> --repo divagicha/mayhap-blocks --file publ
 `admins.json` lists the GitHub usernames of the admins. To add or remove one, change that file in a pull request, and also:
 - on GitHub, give them the Maintain role on this repo (or remove it), so they can merge;
 - on npm, add them to the `mayhap` organisation (or remove them), so they can approve staged versions.
+
+## Set up once
+
+- Settings → Environments: create `npm`, limited to the `main` branch, so no other branch or workflow can ask npm for a publish token.
+- Settings → Branches: protect `main` (pull requests only, the `check` job must pass, admins included).

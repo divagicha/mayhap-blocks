@@ -1,0 +1,26 @@
+# After a merge to main: stage each new pack version on npm with provenance, if an admin (admins.json) merged or approved the
+# pull request. npm trusts only this file, in the npm environment, and only to stage: an admin approves each version with 2FA.
+name: publish
+on:
+  push:
+    branches: [main]
+    paths: ['packs/**']
+permissions:
+  contents: read
+  id-token: write
+  pull-requests: read
+concurrency: { group: publish, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, registry-url: 'https://registry.npmjs.org' }
+      - run: npm install -g npm@latest
+      - run: node scripts/packs.mjs publish "$BEFORE"
+        env:
+          BEFORE: ${{ github.event.before }}
+          GITHUB_TOKEN: ${{ github.token }}
