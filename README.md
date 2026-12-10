@@ -1,0 +1,47 @@
+# Mayhap block packs
+
+Block packs add blocks to [Mayhap](https://mayhap.mayhap-steerables.workers.dev/about) steerables: a solar system, a chessboard, a molecule, anything the engine doesn't draw by itself. Each pack is one small file of code that draws with Mayhap's own blocks, plus `MAYHAP.md`, the reference a coding agent reads, and an example steerable.
+
+Every pack version here was reviewed and approved by an admin, and published to npm as `@mayhap/block-<name>` from this repo, with provenance. `verified.json` lists the exact versions (by the hash of their code) that the studio marks as verified.
+
+## Use a pack
+
+```
+npx @mayhap/studio add @mayhap/block-space
+```
+
+Then read `node_modules/@mayhap/block-space/MAYHAP.md` and import its blocks in `scenes.js`:
+
+```js
+import { sun, orbit, earth } from '@mayhap/block-space';
+```
+
+The studio copies the pack's code into your steerable when it packs it, so a published steerable never loads anything at play time.
+
+| Pack | What it draws |
+|---|---|
+| [`@mayhap/block-space`](packs/block-space) | A sun, Earth with day and night, planets with rings, orbits |
+
+## Make one
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). In short: `npx @mayhap/studio new-pack <name>`, write the blocks, pass `npx @mayhap/studio check-pack packs/<name>`, and open a pull request here.
+
+## How a version gets published
+
+1. A pull request adds or changes one pack. `check` runs on it: the pack rules, its example through Mayhap's full checker, a cost for each block, and its `verified.json` entry.
+2. An admin reviews it (the checklist in CONTRIBUTING.md) and merges it.
+3. `publish` stages the new version on npm, but only if an admin merged or approved the pull request. npm trusts only that workflow, and only to stage.
+4. An admin approves the staged version on npm with 2FA. Only then does it go live.
+
+A pack's first version is published by an admin by hand, because npm doesn't let a workflow publish a package that doesn't exist yet. The admin then trusts the workflow for that package, for staging only:
+
+```
+cd packs/<name> && npm publish --access public
+npm trust github @mayhap/block-<name> --repo divagicha/mayhap-blocks --file publish.yml --env npm --allow-stage-publish
+```
+
+## Admins
+
+`admins.json` lists the GitHub usernames of the admins. To add or remove one, change that file in a pull request, and also:
+- on GitHub, give them the Maintain role on this repo (or remove it), so they can merge;
+- on npm, add them to the `mayhap` organisation (or remove them), so they can approve staged versions.
