@@ -1,5 +1,5 @@
-// The block-space example: one scene per block, so `mayhap check-pack` can measure what each one costs.
-import { sun, planet, earth, orbit, angleAt } from '@mayhap/block-space';
+// The block-space example: one scene per block, so `steerio check-pack` can measure what each one costs.
+import { sun, planet, earth, orbit, angleAt } from '@steerio/block-space';
 
 function frame(g, s, title) {
   g.bg('bg');

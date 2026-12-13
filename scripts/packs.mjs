@@ -1,9 +1,9 @@
 // Checks and publishes the packs that a change touches. The workflows in .github/workflows run it; it runs on a laptop too.
 //   node scripts/packs.mjs check <base>     each changed pack: its name, a new version for new code, its verified.json entry, then
-//                                           `mayhap check-pack` (the pack rules, its example through the full checker, each block's cost)
+//                                           `steerio check-pack` (the pack rules, its example through the full checker, each block's cost)
 //   node scripts/packs.mjs publish <base>   on main after a merge, only if an admin merged or approved the pull request: stages each
 //                                           new version on npm, where an admin approves it with 2FA before it goes live
-// MAYHAP_STUDIO overrides the studio command (default: npx --yes @mayhap/studio@latest), e.g. to check against a local checkout.
+// STEERIO_STUDIO overrides the studio command (default: npx --yes @steerio/studio@latest), e.g. to check against a local checkout.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -14,7 +14,7 @@ if (!['check', 'publish'].includes(mode) || !base) { console.error('usage: node 
 const git = (...a) => execFileSync('git', a, { encoding: 'utf8' }).trim();
 const at = (ref, file) => { try { return execFileSync('git', ['show', `${ref}:${file}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } };
 const sha = text => crypto.createHash('sha256').update(text).digest('hex');
-const studio = (process.env.MAYHAP_STUDIO || 'npx --yes @mayhap/studio@latest').split(' ');
+const studio = (process.env.STEERIO_STUDIO || 'npx --yes @steerio/studio@latest').split(' ');
 const errors = [], fail = m => errors.push(m);
 
 // A pull request compares with where it branched off main; a push to main compares with main before the push.
@@ -32,17 +32,17 @@ for (const old of JSON.parse(at(base, 'verified.json') ?? '[]')) {
 const ready = [];
 for (const p of packs) {
   const dir = path.join('packs', p), json = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));
-  const entry = path.join(dir, json.mayhap?.entry ?? 'index.js'), code = fs.existsSync(entry) ? fs.readFileSync(entry) : '';
+  const entry = path.join(dir, json.steerio?.entry ?? 'index.js'), code = fs.existsSync(entry) ? fs.readFileSync(entry) : '';
   const id = { name: json.name, version: json.version, sha256: sha(code) };
-  if (!/^block-[a-z0-9-]+$/.test(p) || json.name !== `@mayhap/${p}`) fail(`packs/${p}: the folder must be named block-<name> and the package @mayhap/block-<name> (here "@mayhap/${p}"), not "${json.name}".`);
+  if (!/^block-[a-z0-9-]+$/.test(p) || json.name !== `@steerio/${p}`) fail(`packs/${p}: the folder must be named block-<name> and the package @steerio/block-<name> (here "@steerio/${p}"), not "${json.name}".`);
   const before = JSON.parse(at(base, `${dir}/package.json`) ?? 'null');
-  const oldCode = before && at(base, `${dir}/${before.mayhap?.entry ?? 'index.js'}`);
+  const oldCode = before && at(base, `${dir}/${before.steerio?.entry ?? 'index.js'}`);
   if (before && oldCode !== null && sha(oldCode) !== id.sha256 && before.version === json.version)
     fail(`packs/${p}: the code changed but the version is still ${json.version}. Every change to the code is a new version: raise "version" in package.json.`);
   if (!verified.some(v => v.name === id.name && v.version === id.version && v.sha256 === id.sha256))
     fail(`verified.json has no entry for this code. Add it in this pull request:\n  ${JSON.stringify({ ...id, description: json.description ?? '' })}`);
   const r = spawnSync(studio[0], [...studio.slice(1), 'check-pack', dir], { stdio: 'inherit' });
-  if (r.status !== 0) fail(`packs/${p}: mayhap check-pack failed (its findings are above).`);
+  if (r.status !== 0) fail(`packs/${p}: steerio check-pack failed (its findings are above).`);
   ready.push({ dir, ...id });
 }
 

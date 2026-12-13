@@ -1,8 +1,8 @@
 [
   {
-    "name": "@mayhap/block-space",
+    "name": "@steerio/block-space",
     "version": "0.1.0",
-    "sha256": "dc2aa7aca1416de87da47e1897d5eaa990cb0cd05bcda4f78dbac9135fe11dcf",
-    "description": "Mayhap blocks for space explainers: a sun, Earth with day and night, planets and orbits"
+    "sha256": "9b3d56e76d3245890b0506470bf3d3780fbe2347f65368fccc3396003501644d",
+    "description": "Steerio blocks for space explainers: a sun, Earth with day and night, planets and orbits"
   }
 ]
