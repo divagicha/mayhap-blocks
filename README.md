@@ -37,7 +37,7 @@ A pack's first version is published by an admin by hand, because npm doesn't let
 
 ```
 cd packs/block-<name> && npm publish --access public
-npm trust github @steeriohq/block-<name> --repo divagicha/mayhap-blocks --file publish.yml --env npm --allow-stage-publish
+npm trust github @steeriohq/block-<name> --repo divagicha/steerio-packs --file publish.yml --env npm --allow-stage-publish
 ```
 
 ## Admins

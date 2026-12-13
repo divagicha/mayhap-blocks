@@ -60,6 +60,8 @@ if (mode === 'publish' && !errors.length && ready.length) {
     const npm = (...a) => spawnSync('npm', a, { cwd: p.dir, encoding: 'utf8' });
     if (npm('view', `${p.name}@${p.version}`, 'version').stdout.trim() === p.version) { console.log(`${p.name}@${p.version} is already on npm.`); continue; }
     if (npm('view', p.name, 'name').status !== 0) { fail(`${p.name} isn't on npm yet. An admin publishes its first version by hand (npm doesn't let a workflow publish a new package), then trusts this workflow for staging only:\n  cd ${p.dir} && npm publish --access public\n  npm trust github ${p.name} --repo ${process.env.GITHUB_REPOSITORY} --file publish.yml --env npm --allow-stage-publish`); continue; }
+    // npm refuses a provenance publish whose package.json repository doesn't name the repo the workflow ran in
+    npm('pkg', 'set', 'repository.type=git', `repository.url=git+https://github.com/${process.env.GITHUB_REPOSITORY}.git`, `repository.directory=${p.dir}`);
     const r = npm('stage', 'publish', '--access', 'public', '--provenance');
     process.stdout.write(r.stdout + r.stderr);
     if (r.status !== 0) fail(`${p.name}@${p.version}: npm stage publish failed (above).`);
