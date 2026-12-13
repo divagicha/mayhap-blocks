@@ -37,7 +37,7 @@ for (const p of packs) {
   if (!/^block-[a-z0-9-]+$/.test(p) || json.name !== `@steeriohq/${p}`) fail(`packs/${p}: the folder must be named block-<name> and the package @steeriohq/block-<name> (here "@steeriohq/${p}"), not "${json.name}".`);
   const before = JSON.parse(at(base, `${dir}/package.json`) ?? 'null');
   const oldCode = before && at(base, `${dir}/${before.steerio?.entry ?? 'index.js'}`);
-  if (before && oldCode !== null && sha(oldCode) !== id.sha256 && before.version === json.version)
+  if (before && before.name === json.name && oldCode !== null && sha(oldCode) !== id.sha256 && before.version === json.version)
     fail(`packs/${p}: the code changed but the version is still ${json.version}. Every change to the code is a new version: raise "version" in package.json.`);
   if (!verified.some(v => v.name === id.name && v.version === id.version && v.sha256 === id.sha256))
     fail(`verified.json has no entry for this code. Add it in this pull request:\n  ${JSON.stringify({ ...id, description: json.description ?? '' })}`);
