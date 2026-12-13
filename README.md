@@ -2,29 +2,29 @@
 
 Block packs add blocks to [Steerio](https://mayhap.mayhap-steerables.workers.dev/about) steerables: a solar system, a chessboard, a molecule, anything the engine doesn't draw by itself. Each pack is one small file of code that draws with Steerio's own blocks, plus `STEERIO.md`, the reference a coding agent reads, and an example steerable.
 
-Every pack version here was reviewed and approved by an admin, and published to npm as `@steerio/block-<name>` from this repo, with provenance. `verified.json` lists the exact versions (by the hash of their code) that the studio marks as verified.
+Every pack version here was reviewed and approved by an admin, and published to npm as `@steeriohq/block-<name>` from this repo, with provenance. `verified.json` lists the exact versions (by the hash of their code) that the studio marks as verified.
 
 ## Use a pack
 
 ```
-npx @steerio/studio add @steerio/block-space
+npx @steeriohq/studio add @steeriohq/block-space
 ```
 
-Then read `node_modules/@steerio/block-space/STEERIO.md` and import its blocks in `scenes.js`:
+Then read `node_modules/@steeriohq/block-space/STEERIO.md` and import its blocks in `scenes.js`:
 
 ```js
-import { sun, orbit, earth } from '@steerio/block-space';
+import { sun, orbit, earth } from '@steeriohq/block-space';
 ```
 
 The studio copies the pack's code into your steerable when it packs it, so a published steerable never loads anything at play time.
 
 | Pack | What it draws |
 |---|---|
-| [`@steerio/block-space`](packs/block-space) | A sun, Earth with day and night, planets with rings, orbits |
+| [`@steeriohq/block-space`](packs/block-space) | A sun, Earth with day and night, planets with rings, orbits |
 
 ## Make one
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). In short: `npx @steerio/studio new-pack <name>`, write the blocks, pass `npx @steerio/studio check-pack packs/block-<name>`, and open a pull request here.
+See [CONTRIBUTING.md](CONTRIBUTING.md). In short: `npx @steeriohq/studio new-pack <name>`, write the blocks, pass `npx @steeriohq/studio check-pack packs/block-<name>`, and open a pull request here.
 
 ## How a version gets published
 
@@ -37,14 +37,14 @@ A pack's first version is published by an admin by hand, because npm doesn't let
 
 ```
 cd packs/block-<name> && npm publish --access public
-npm trust github @steerio/block-<name> --repo divagicha/mayhap-blocks --file publish.yml --env npm --allow-stage-publish
+npm trust github @steeriohq/block-<name> --repo divagicha/mayhap-blocks --file publish.yml --env npm --allow-stage-publish
 ```
 
 ## Admins
 
 `admins.json` lists the GitHub usernames of the admins. To add or remove one, change that file in a pull request, and also:
 - on GitHub, give them the Maintain role on this repo (or remove it), so they can merge;
-- on npm, add them to the `steerio` organisation (or remove them), so they can approve staged versions.
+- on npm, add them to the `steeriohq` organisation (or remove them), so they can approve staged versions.
 
 ## Set up once
 

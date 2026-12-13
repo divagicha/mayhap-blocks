@@ -1,11 +1,11 @@
-# @steerio/block-space
+# @steeriohq/block-space
 
 Blocks for space explainers: a sun, Earth with day and night, planets (with rings) and orbits. They draw with the engine's own blocks, so units, colours and `alpha` work as in `references/blocks.md`: every colour option takes a theme name (`'amber'`, `'teal'`, …) or any CSS colour. x is a fraction of the width, y of the height, and radii are fractions of the short side (1080 px). On the 1080 × 1920 canvas a radius `r` reaches `r` across and `r × 1080 / 1920` (about `0.56 r`) up and down, so an orbit of radius 0.3 spans x ± 0.3 and y ± 0.17.
 
 **Angles** are in radians on screen: 0 is right, `Math.PI / 2` is down, `Math.PI` is left and `-Math.PI / 2` is up, so growing angles go clockwise.
 
 ```js
-import { sun, planet, earth, orbit, angleAt } from '@steerio/block-space';
+import { sun, planet, earth, orbit, angleAt } from '@steeriohq/block-space';
 ```
 
 Pass `g` (and numbers from `s`) as arguments. Every block draws in one call and keeps no state, so it is safe in `draw`.

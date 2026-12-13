@@ -3,7 +3,7 @@
 //                                           `steerio check-pack` (the pack rules, its example through the full checker, each block's cost)
 //   node scripts/packs.mjs publish <base>   on main after a merge, only if an admin merged or approved the pull request: stages each
 //                                           new version on npm, where an admin approves it with 2FA before it goes live
-// STEERIO_STUDIO overrides the studio command (default: npx --yes @steerio/studio@latest), e.g. to check against a local checkout.
+// STEERIO_STUDIO overrides the studio command (default: npx --yes @steeriohq/studio@latest), e.g. to check against a local checkout.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -14,7 +14,7 @@ if (!['check', 'publish'].includes(mode) || !base) { console.error('usage: node 
 const git = (...a) => execFileSync('git', a, { encoding: 'utf8' }).trim();
 const at = (ref, file) => { try { return execFileSync('git', ['show', `${ref}:${file}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } };
 const sha = text => crypto.createHash('sha256').update(text).digest('hex');
-const studio = (process.env.STEERIO_STUDIO || 'npx --yes @steerio/studio@latest').split(' ');
+const studio = (process.env.STEERIO_STUDIO || 'npx --yes @steeriohq/studio@latest').split(' ');
 const errors = [], fail = m => errors.push(m);
 
 // A pull request compares with where it branched off main; a push to main compares with main before the push.
@@ -34,7 +34,7 @@ for (const p of packs) {
   const dir = path.join('packs', p), json = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));
   const entry = path.join(dir, json.steerio?.entry ?? 'index.js'), code = fs.existsSync(entry) ? fs.readFileSync(entry) : '';
   const id = { name: json.name, version: json.version, sha256: sha(code) };
-  if (!/^block-[a-z0-9-]+$/.test(p) || json.name !== `@steerio/${p}`) fail(`packs/${p}: the folder must be named block-<name> and the package @steerio/block-<name> (here "@steerio/${p}"), not "${json.name}".`);
+  if (!/^block-[a-z0-9-]+$/.test(p) || json.name !== `@steeriohq/${p}`) fail(`packs/${p}: the folder must be named block-<name> and the package @steeriohq/block-<name> (here "@steeriohq/${p}"), not "${json.name}".`);
   const before = JSON.parse(at(base, `${dir}/package.json`) ?? 'null');
   const oldCode = before && at(base, `${dir}/${before.steerio?.entry ?? 'index.js'}`);
   if (before && oldCode !== null && sha(oldCode) !== id.sha256 && before.version === json.version)

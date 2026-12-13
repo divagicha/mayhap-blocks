@@ -1,5 +1,5 @@
 // The block-space example: one scene per block, so `steerio check-pack` can measure what each one costs.
-import { sun, planet, earth, orbit, angleAt } from '@steerio/block-space';
+import { sun, planet, earth, orbit, angleAt } from '@steeriohq/block-space';
 
 function frame(g, s, title) {
   g.bg('bg');

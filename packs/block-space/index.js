@@ -1,4 +1,4 @@
-// @steerio/block-space: a sun, Earth with day and night, planets and orbits, drawn with Steerio's g API.
+// @steeriohq/block-space: a sun, Earth with day and night, planets and orbits, drawn with Steerio's g API.
 // Units are the engine's: x a fraction of the width, y of the height, radii fractions of the short side.
 
 const TAU = 2 * Math.PI;

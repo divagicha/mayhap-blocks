@@ -1,8 +1,8 @@
 [
   {
-    "name": "@steerio/block-space",
+    "name": "@steeriohq/block-space",
     "version": "0.1.0",
-    "sha256": "9b3d56e76d3245890b0506470bf3d3780fbe2347f65368fccc3396003501644d",
+    "sha256": "fa7a062063351d7fd2cecccfdb0b4ace59ab266ec3f4754c27f1df533e61b30c",
     "description": "Steerio blocks for space explainers: a sun, Earth with day and night, planets and orbits"
   }
 ]
