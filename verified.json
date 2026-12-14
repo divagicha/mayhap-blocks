@@ -4,5 +4,11 @@
     "version": "0.1.0",
     "sha256": "fa7a062063351d7fd2cecccfdb0b4ace59ab266ec3f4754c27f1df533e61b30c",
     "description": "Steerio blocks for space explainers: a sun, Earth with day and night, planets and orbits"
+  },
+  {
+    "name": "@steeriohq/block-3d",
+    "version": "0.1.0",
+    "sha256": "05c51dfc8c23de4d1532005b0ad0759c663d95aee8f43b8fccf88d2d934b8139",
+    "description": "Steerio blocks for a steerable's 3D layer: a timeline, camera shots, studio lights, an environment, a finishing chain and drifting motes"
   }
 ]
