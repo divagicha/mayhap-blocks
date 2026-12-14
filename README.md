@@ -21,6 +21,7 @@ The studio copies the pack's code into your steerable when it packs it, so a pub
 | Pack | What it draws |
 |---|---|
 | [`@steeriohq/block-space`](packs/block-space) | A sun, Earth with day and night, planets with rings, orbits |
+| [`@steeriohq/block-3d`](packs/block-3d) | For a 3D layer (three.js): a timeline with integrals, camera shots, studio lights, a room to reflect, bloom and grain by quality, drifting motes |
 
 ## Make one
 

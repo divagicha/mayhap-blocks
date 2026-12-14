@@ -1,0 +1,33 @@
+{
+  "mayhap": "0",
+  "meta": {
+    "id": "block-3d-example",
+    "title": "block-3d: every block",
+    "lang": "en",
+    "aiGenerated": true,
+    "creator": { "name": "Steerio", "handle": "@steerio" },
+    "remixOf": null,
+    "poster": { "entry": "light", "at": 4000 }
+  },
+  "canvas": { "width": 1080, "height": 1920 },
+  "variables": {
+    "finish": { "type": "enum", "values": ["gold", "chrome"], "default": "gold", "label": "Finish" }
+  },
+  "choices": [
+    { "id": "pick-finish", "var": "finish", "entry": "light", "from": 2500, "until": 10000, "prompt": "Gold or chrome?",
+      "options": [ { "value": "gold", "label": "Gold" }, { "value": "chrome", "label": "Chrome" } ] }
+  ],
+  "timeline": [
+    { "id": "light", "scene": "light", "duration": 12000 },
+    { "id": "motes", "scene": "motes", "duration": 8000 },
+    { "id": "camera", "scene": "camera", "duration": 10000 }
+  ],
+  "captions": [
+    { "entry": "light", "from": 300, "until": 3000, "text": "Studio lights and a room to reflect." },
+    { "entry": "light", "from": 3100, "until": 6200, "text": "Gold or chrome? Tap one." },
+    { "entry": "light", "from": 6300, "until": 11800, "text": "No tap means gold." },
+    { "entry": "motes", "from": 300, "until": 7800, "text": "Dust drifting through the key light." },
+    { "entry": "camera", "from": 300, "until": 5000, "text": "Camera shots, eased from one to the next." },
+    { "entry": "camera", "from": 5100, "until": 9800, "text": "Finish: {finish}. It turns as the timeline says." }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "@steeriohq/block-3d",
+  "version": "0.1.0",
+  "description": "Steerio blocks for a steerable's 3D layer: a timeline, camera shots, studio lights, an environment, a finishing chain and drifting motes",
+  "license": "MIT",
+  "keywords": ["steerio-block", "three.js"],
+  "files": ["index.js", "STEERIO.md", "example/"],
+  "steerio": { "entry": "index.js", "format": "0", "docs": "STEERIO.md", "example": "example/" }
+}
